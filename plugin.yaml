@@ -1,0 +1,18 @@
+# zzshare — 开源金融数据 API 插件 (https://quant.zizizaizai.com, MIT)
+# Python 库数据源 (runtime: python)，匿名可用；token 可选（官网个人资料页免费获取）。
+# 未配置 token 时插件仍可用（实时快照匿名限流 1 次/分钟，插件内部缓存兜底）。
+
+name: zzshare
+display_name: "zzshare"
+runtime: python
+entry: app.plugins.zzshare.provider:ZzshareProvider
+check: app.plugins.zzshare.provider:availability
+datasets: [daily, minute, realtime]
+description: "zzshare 开源数据源（MIT）。提供 A 股原始日K、1 分钟 K、全市场实时快照；匿名可用，token 用户实时 20 次/分钟。未接入除权因子、五档盘口、财务数据，自动回退 TickFlow。"
+install_hint: "点安装装入 zzshare 依赖（已随插件提供 requirements.txt）；匿名即可用，token 可写入 .env ZZSHARE_TOKEN 提升实时限流"
+homepage: "https://quant.zizizaizai.com"
+usage_notes:
+  - "实时快照：匿名 1 次/分钟，插件内部按 60 秒缓存；token 用户 20 次/分钟（3 秒间隔）"
+  - "日K：原始价（不复权，candle_mode=0），volume 已按股→手换算；全市场深同步较慢，建议小范围或近端窗口使用"
+  - "分钟K：1 分钟，240 根/日，实测深度 11 个月以上"
+  - "指数快照：实时快照缓存内含指数时由 get_realtime_indices 补拉，否则返回 None 由本地日K兜底"
